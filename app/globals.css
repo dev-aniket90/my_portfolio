@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Pastel palette. Change these values to re-theme the whole site. */
+@theme {
+  --color-ink: #2d2a3e;
+  --color-cream: #fffaf3;
+  --color-paper: #ffffff;
+  --color-pop: #c9b5ff; /* main accent: lavender */
+  --color-lavender: #ece5ff;
+  --color-mint: #daf5e8;
+  --color-peach: #ffe6d8;
+  --color-sky: #ddeeff;
+  --color-butter: #fff4c7;
+  --color-rose: #ffe1ec;
+  --shadow-hard: 5px 5px 0 0 #2d2a3e;
+  --shadow-hard-sm: 3px 3px 0 0 #2d2a3e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(150, 120, 230, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 120, 230, 0.12) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+@layer components {
+/* Bordered card with a hard offset shadow */
+.card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-hard);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-hard-sm);
+  font-weight: 500;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid rgba(45, 42, 62, 0.2);
+  border-radius: 8px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  color: rgba(45, 42, 62, 0.8);
+  background: rgba(255, 255, 255, 0.7);
+}
+}
